@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Они придумали Интернет — editorial</title>
+  <meta name="description" content="Одностраничный информационный сайт в академичном editorial-стиле о людях и идеях, которые привели к появлению Интернета и Всемирной паутины." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: {
+              50: '#f7f9fc',
+              100: '#eef2f8',
+              200: '#dfe7f3',
+              300: '#c7d4ea',
+              400: '#95acd1',
+              500: '#6c86bd',
+              600: '#3f64a5',
+              700: '#244a86',
+              800: '#17335f',
+              900: '#0f2344'
+            },
+            graphite: {
+              50: '#f6f7f9',
+              100: '#eceff3',
+              200: '#d6dde6',
+              300: '#b3bfce',
+              400: '#7d8a9c',
+              500: '#5b6677',
+              600: '#434c5a',
+              700: '#333a45',
+              800: '#242a33',
+              900: '#171b21'
+            }
+          },
+          boxShadow: {
+            soft: '0 12px 40px rgba(15,35,68,0.10)',
+            card: '0 10px 30px rgba(23,27,33,0.08), 0 1px 0 rgba(23,27,33,0.06)',
+            insetLine: 'inset 0 1px 0 rgba(23,27,33,0.08)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root{
+      --bg: #fbfcfe;
+      --paper: rgba(255,255,255,0.86);
+      --line: rgba(23,27,33,0.10);
+      --line2: rgba(23,27,33,0.07);
+      --accent: #244a86;
+      --accent2: #0f2344;
+      --graph: #242a33;
+      --muted: #5b6677;
+      --serif: "Source Serif 4", ui-serif, Georgia, serif;
+      --sans: "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body{
+      font-family: var(--sans);
+      background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(36,74,134,0.10), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(15,35,68,0.10), transparent 55%),
+        radial-gradient(1000px 700px at 50% 100%, rgba(36,74,134,0.06), transparent 60%),
+        linear-gradient(180deg, #fbfcfe, #f7f9fc 55%, #fbfcfe);
+      color: var(--graph);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    /* Editorial grid background */
+    .grid-overlay{
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(23,27,33,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23,27,33,0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse at 50% 20%, rgba(0,0,0,0.65), transparent 70%);
+      opacity: 0.55;
+    }
+
+    .paper{
+      background: var(--paper);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(23,27,33,0.08);
+      box-shadow: 0 18px 60px rgba(15,35,68,0.10);
+    }
+
+    .hairline{
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .45rem .75rem;
+      border-radius: 999px;
+      font-size: .85rem;
+      color: rgba(36,74,134,0.95);
+      border: 1px solid rgba(36,74,134,0.20);
+      background: rgba(36,74,134,0.06);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+      white-space: nowrap;
+    }
+
+    .badge-dot{
+      width: .55rem;
+      height: .55rem;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #9cc2ff, #244a86 70%);
+      box-shadow: 0 0 0 4px rgba(36,74,134,0.10);
+    }
+
+    .h1{
+      font-family: var(--sans);
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+    }
+
+    .lede{
+      font-family: var(--serif);
+      color: rgba(23,27,33,0.82);
+      line-height: 1.65;
+    }
+
+    .prose-like p{
+      font-family: var(--serif);
+      font-size: 1.06rem;
+      line-height: 1.85;
+      color: rgba(23,27,33,0.86);
+    }
+    .prose-like p + p{ margin-top: 1.05rem; }
+
+    .subtle-link{
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(36,74,134,0.25);
+      transition: border-color .2s ease, color .2s ease;
+    }
+    .subtle-link:hover{
+      color: var(--accent2);
+      border-bottom-color: rgba(15,35,68,0.40);
+    }
+
+    .toc a{
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .55rem .75rem;
+      border-radius: 12px;
+      border: 1px solid rgba(23,27,33,0.08);
+      background: rgba(255,255,255,0.65);
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .toc a:hover{
+      transform: translateY(-1px);
+      border-color: rgba(36,74,134,0.18);
+      background: rgba(255,255,255,0.82);
+    }
+    .toc a .num{
+      font-variant-numeric: tabular-nums;
+      font-size: .82rem;
+      color: rgba(36,74,134,0.9);
+      background: rgba(36,74,134,0.08);
+      border: 1px solid rgba(36,74,134,0.18);
+      width: 2.1rem;
+      height: 1.6rem;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+    }
+    .toc a .label{
+      font-size: .92rem;
+      color: rgba(23,27,33,0.86);
+    }
+
+    .figure{
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(23,27,33,0.10);
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 18px 60px rgba(15,35,68,0.10);
+    }
+    .figure img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      transition: transform .7s cubic-bezier(.2,.9,.2,1);
+      filter: saturate(1.02) contrast(1.02);
+    }
+    .figure:hover img{ transform: scale(1.06); }
+    .figcap{
+      padding: .95rem 1.05rem;
+      border-top: 1px solid rgba(23,27,33,0.10);
+      color: rgba(23,27,33,0.72);
+      font-family: var(--sans);
+      font-size: .92rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.86));
+    }
+
+    .card{
+      border-radius: 18px;
+      border: 1px solid rgba(23,27,33,0.09);
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 10px 30px rgba(23,27,33,0.08), inset 0 1px 0 rgba(255,255,255,0.7);
+      overflow: hidden;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{
+      transform: translateY(-4px);
+      border-color: rgba(36,74,134,0.16);
+      box-shadow: 0 18px 55px rgba(15,35,68,0.14), inset 0 1px 0 rgba(255,255,255,0.75);
+    }
+    .card .top{
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(36,74,134,0.10), rgba(23,27,33,0.06));
+    }
+    .card .top img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform .7s cubic-bezier(.2,.9,.2,1);
+      filter: saturate(1.02) contrast(1.02);
+    }
+    .card:hover .top img{ transform: scale(1.08); }
+    .card .body{ padding: 1.05rem 1.05rem 1.15rem; }
+    .card .name{
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: rgba(23,27,33,0.92);
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+    .card .desc{
+      margin-top: .55rem;
+      color: rgba(91,102,119,0.92);
+      font-family: var(--serif);
+      line-height: 1.65;
+      font-size: .98rem;
+    }
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .82rem;
+      padding: .35rem .6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(23,27,33,0.10);
+      color: rgba(23,27,33,0.74);
+      background: rgba(255,255,255,0.70);
+      margin-top: .8rem;
+    }
+    .pill b{ font-weight: 700; color: rgba(36,74,134,0.92); }
+
+    .bio{
+      scroll-margin-top: 92px;
+      border-radius: 22px;
+      border: 1px solid rgba(23,27,33,0.10);
+      background: rgba(255,255,255,0.86);
+      box-shadow: 0 14px 45px rgba(15,35,68,0.10), inset 0 1px 0 rgba(255,255,255,0.75);
+      overflow: hidden;
+    }
+    .bio-grid{
+      display: grid;
+      grid-template-columns: 1.05fr 1.35fr;
+      gap: 0;
+      align-items: stretch;
+    }
+    .bio-media{
+      position: relative;
+      min-height: 320px;
+      background: linear-gradient(135deg, rgba(36,74,134,0.08), rgba(23,27,33,0.05));
+      border-right: 1px solid rgba(23,27,33,0.10);
+    }
+    .bio-media img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.02) contrast(1.03);
+    }
+    .bio-media::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(15,35,68,0.08), transparent 35%, rgba(255,255,255,0.06));
+      pointer-events:none;
+    }
+    .bio-body{
+      padding: 1.35rem 1.35rem 1.45rem;
+    }
+    .bio-kicker{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.5rem .6rem;
+      align-items:center;
+      margin-bottom: .8rem;
+    }
+    .bio-title{
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: rgba(23,27,33,0.94);
+      line-height: 1.1;
+    }
+    .bio-sub{
+      margin-top: .35rem;
+      color: rgba(91,102,119,0.95);
+      font-family: var(--serif);
+      font-size: 1.03rem;
+      line-height: 1.7;
+    }
+
+    .quote{
+      margin-top: 1.1rem;
+      padding: 1rem 1.05rem;
+      border-radius: 16px;
+      border: 1px solid rgba(36,74,134,0.14);
+      background: rgba(36,74,134,0.06);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+    }
+    .quote p{
+      font-family: var(--serif);
+      color: rgba(15,35,68,0.88);
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+    .quote .sig{
+      margin-top: .55rem;
+      font-size: .9rem;
+      color: rgba(15,35,68,0.68);
+      font-family: var(--sans);
+    }
+
+    /* Header */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(23,27,33,0.10);
+      background: rgba(251,252,254,0.68);
+      backdrop-filter: blur(12px);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+      min-width: 240px;
+    }
+    .mark{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 30%, rgba(156,194,255,0.9), rgba(36,74,134,0.92) 55%, rgba(15,35,68,0.92));
+      box-shadow: 0 10px 28px rgba(15,35,68,0.25), inset 0 1px 0 rgba(255,255,255,0.5);
+      position: relative;
+    }
+    .mark:before{
+      content:"";
+      position:absolute; inset: 9px 8px 8px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+      opacity: .85;
+    }
+    .nav a{
+      color: rgba(23,27,33,0.76);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .92rem;
+      padding: .55rem .7rem;
+      border-radius: 12px;
+      transition: background .15s ease, color .15s ease, transform .15s ease;
+    }
+    .nav a:hover{
+      background: rgba(36,74,134,0.07);
+      color: rgba(15,35,68,0.95);
+      transform: translateY(-1px);
+    }
+    .progress{
+      height: 2px;
+      background: rgba(36,74,134,0.14);
+    }
+    .progress > div{
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(36,74,134,0.35), rgba(36,74,134,0.95));
+      box-shadow: 0 0 0 1px rgba(36,74,134,0.10);
+      transition: width .08s linear;
+    }
+
+    /* Mobile bio stacking */
+    @media (max-width: 960px){
+      .bio-grid{ grid-template-columns: 1fr; }
+      .bio-media{ border-right: none; border-bottom: 1px solid rgba(23,27,33,0.10); min-height: 280px; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      html { scroll-behavior: auto; }
+      .figure img, .card, .card .top img { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div class="leading-tight">
+          <div class="font-extrabold tracking-tight text-graphite-900">Они придумали Интернет</div>
+          <div class="text-[0.85rem] text-graphite-600">история идей · протоколов · людей</div>
+        </div>
+      </div>
+
+      <nav class="nav hidden md:flex items-center gap-1" aria-label="Навигация">
+        <a href="#история">История</a>
+        <a href="#памятник">Памятник</a>
+        <a href="#команда">Команда</a>
+        <a href="#биографии">Биографии</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="menuBtn" class="md:hidden inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-[rgba(23,27,33,0.10)] bg-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] text-graphite-800 font-semibold text-sm">
+          <span class="w-2 h-2 rounded-full bg-ink-700 shadow-[0_0_0_4px_rgba(36,74,134,0.12)]" aria-hidden="true"></span>
+          Меню
+        </button>
+        <a href="#биографии" class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-[rgba(36,74,134,0.18)] bg-[rgba(36,74,134,0.06)] text-ink-900 font-semibold text-sm hover:bg-[rgba(36,74,134,0.08)] transition">
+          Читать биографии
+          <span aria-hidden="true" class="text-ink-700">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="md:hidden hidden border-t border-[rgba(23,27,33,0.10)] bg-white/70 backdrop-blur-xl">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-2">
+        <a class="px-3 py-2 rounded-xl border border-[rgba(23,27,33,0.08)] bg-white/70 font-semibold text-graphite-800" href="#история">История</a>
+        <a class="px-3 py-2 rounded-xl border border-[rgba(23,27,33,0.08)] bg-white/70 font-semibold text-graphite-800" href="#памятник">Памятник</a>
+        <a class="px-3 py-2 rounded-xl border border-[rgba(23,27,33,0.08)] bg-white/70 font-semibold text-graphite-800" href="#команда">Команда</a>
+        <a class="px-3 py-2 rounded-xl border border-[rgba(23,27,33,0.08)] bg-white/70 font-semibold text-graphite-800" href="#биографии">Биографии</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="relative">
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-10 sm:pb-14">
+      <div class="paper rounded-[26px] p-6 sm:p-10">
+        <div class="flex flex-col lg:flex-row lg:items-end gap-8">
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-5">
+              <span class="badge"><span class="badge-dot" aria-hidden="true"></span> Editorial-досье</span>
+              <span class="badge" style="color:rgba(23,27,33,0.78); border-color: rgba(23,27,33,0.12); background: rgba(255,255,255,0.55);">
+                Редакция: «история технологий»
+              </span>
+              <span class="badge" style="color:rgba(23,27,33,0.78); border-color: rgba(23,27,33,0.12); background: rgba(255,255,255,0.55);">
+                Обновляемый конспект
+              </span>
+            </div>
+
+            <h1 class="h1 text-[2.25rem] sm:text-[3.2rem] lg:text-[3.6rem] font-black text-graphite-900">
+              Они придумали Интернет
+            </h1>
+            <p class="lede mt-4 text-[1.08rem] sm:text-[1.18rem] max-w-2xl">
+              Интернет не «появился» в один день — он был собран из идей, протоколов и инженерной дисциплины.
+              На этой странице — краткая история и четыре фигуры, без которых сетевой мир выглядел бы иначе:
+              от воображаемых «связанных библиотек» до TCP/IP и Всемирной паутины.
+            </p>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+              <a href="#история" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ink-800 text-white font-semibold shadow-soft hover:bg-ink-900 transition">
+                Начать с истории
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#команда" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[rgba(23,27,33,0.12)] bg-white/70 text-graphite-800 font-semibold hover:bg-white/85 transition">
+                Посмотреть команду
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="w-full lg:w-[420px]">
+            <div class="rounded-2xl border border-[rgba(23,27,33,0.10)] bg-white/70 shadow-[0_14px_45px_rgba(15,35,68,0.10),inset_0_1px_0_rgba(255,255,255,0.75)] p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div class="font-extrabold tracking-tight text-graphite-900">Содержание</div>
+                <div class="text-sm text-graphite-600">быстрая навигация</div>
+              </div>
+              <div class="toc grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <a href="#история"><span class="num">01</span><span class="label">История</span></a>
+                <a href="#памятник"><span class="num">02</span><span class="label">Памятник</span></a>
+                <a href="#команда"><span class="num">03</span><span class="label">Команда</span></a>
+                <a href="#биографии"><span class="num">04</span><span class="label">Биографии</span></a>
+              </div>
+              <div class="mt-4 hairline"></div>
+              <div class="mt-4 flex flex-col gap-2 text-sm text-graphite-700">
+                <div class="flex items-start gap-2">
+                  <span class="mt-1 inline-block w-2 h-2 rounded-full bg-ink-700/80" aria-hidden="true"></span>
+                  <span><b class="text-graphite-900">Тон:</b> чистая академичная подача, акцент на терминах и контексте.</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="mt-1 inline-block w-2 h-2 rounded-full bg-ink-700/60" aria-hidden="true"></span>
+                  <span><b class="text-graphite-900">Фокус:</b> идеи + инфраструктура + стандарты.</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20">
+    <!-- История -->
+    <section id="история" class="pt-4 sm:pt-6">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <div class="text-ink-800 font-extrabold tracking-tight text-sm uppercase">Контекст</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-black tracking-tight text-graphite-900">Как возник Интернет: от замысла к сети</h2>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 text-sm text-graphite-600">
+          <span class="inline-block w-2 h-2 rounded-full bg-ink-700/70" aria-hidden="true"></span>
+          <span>Короткий конспект</span>
+        </div>
+      </div>
+
+      <div class="mt-6 paper rounded-[22px] p-6 sm:p-8">
+        <div class="prose-like">
+          <p>
+            Интернет принято описывать как «сеть сетей», но за этой формулой — конкретные инженерные решения:
+            пакетная передача данных, маршрутизация, устойчивость к отказам, открытые стандарты и культура совместимости.
+            В середине XX века эти элементы существовали не как готовая система, а как ответы на разные задачи —
+            от обмена научной информацией до распределённого доступа к вычислительным ресурсам.
+          </p>
+          <p>
+            Ключевым поворотом стала мысль о том, что связь должна быть <i>не привязана</i> к конкретному каналу:
+            данные можно разбивать на пакеты и передавать по разным маршрутам, а на приёме — собирать обратно.
+            Эта логика позволила строить сети, которые не «ломаются» при локальных сбоях и могут расти без централизованного управления.
+            Позже, когда появились универсальные протоколы транспортного уровня и адресации, стало возможным соединять
+            разнородные сети в единую инфраструктуру.
+          </p>
+          <p>
+            Отдельная история — <b>Всемирная паутина (Web)</b>, которая часто ошибочно отождествляется с Интернетом.
+            Интернет — это транспорт и правила доставки, а Web — это слой документов, гиперссылок и приложений поверх сети.
+            Он возник как практичный способ связывать публикации и данные, сохраняя академическую логику цитирования —
+            только в форме кликабельной связи.
+          </p>
+          <p>
+            В результате Интернет стал не столько «изобретением одного автора», сколько
+            аккуратной сборкой из идей и стандартов — там, где научная культура требовала проверяемости,
+            а инженерная практика — простоты, расширяемости и совместимости.
+            Именно поэтому ниже мы говорим о <b>людях</b>, но всегда держим в фокусе <b>их вклад в архитектуру</b>.
+          </p>
+        </div>
+
+        <div class="mt-7 hairline"></div>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+          <div class="rounded-2xl border border-[rgba(23,27,33,0.10)] bg-white/70 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
+            <div class="font-extrabold text-graphite-900 tracking-tight">Пакеты</div>
+            <div class="mt-2 text-graphite-700 font-[500] text-sm leading-relaxed">
+              Данные дробятся на независимые части и могут идти разными путями — сеть становится гибкой и устойчивой.
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(23,27,33,0.10)] bg-white/70 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
+            <div class="font-extrabold text-graphite-900 tracking-tight">Протоколы</div>
+            <div class="mt-2 text-graphite-700 font-[500] text-sm leading-relaxed">
+              TCP/IP и родственные стандарты задают «грамматику» обмена: адресацию, доставку, контроль ошибок.
+            </div>
+          </div>
+          <div class="rounded-2xl border border-[rgba(23,27,33,0.10)] bg-white/70 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
+            <div class="font-extrabold text-graphite-900 tracking-tight">Гипертекст</div>
+            <div class="mt-2 text-graphite-700 font-[500] text-sm leading-relaxed">
+              Web превращает сеть в читаемую среду: документы, ссылки, URL и браузеры дают форму знаниям.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Памятник -->
+    <section id="памятник" class="pt-12 sm:pt-14">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <div class="text-ink-800 font-extrabold tracking-tight text-sm uppercase">Визуальный акцент</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-black tracking-tight text-graphite-900">Памятник Интернету</h2>
+        </div>
+        <div class="hidden md:block text-sm text-graphite-600">
+          Большое изображение · спокойная подпись · акцент на фактуре
+        </div>
+      </div>
+
+      <div class="mt-6 figure">
+        <div class="aspect-[16/9] sm:aspect-[21/9]">
+          <img
+            src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=2200&q=80"
+            alt="Скульптурный образ сетевой структуры: сфера с узлами и линиями, напоминающая визуальную метафору Интернета"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="figcap">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <b class="text-graphite-900">Интернет</b> как архитектура: узлы, связи, маршруты — простая форма, сложное содержание.
+            </div>
+            <div class="text-graphite-600">
+              Изображение: иллюстративная метафора «сети» (современная скульптурная композиция)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-[rgba(23,27,33,0.10)] bg-white/70 p-5 shadow-[0_12px_35px_rgba(15,35,68,0.08),inset_0_1px_0_rgba(255,255,255,0.75)]">
+          <div class="font-extrabold tracking-tight text-graphite-900">Почему «памятник» уместен</div>
+          <div class="mt-2 text-graphite-700 font-[500] text-sm leading-relaxed">
+            Интернет — не устройство и не сайт, а договорённость: стандарты и совместимость, закреплённые сообществом.
+            Скульптурная метафора помогает «увидеть» невидимую инфраструктуру.
+          </div>
+        </div>
+        <div class="rounded-2xl border border-[rgba(23,27,33,0.10)] bg-white/70 p-5 shadow-[0_12px_35px_rgba(15,35,68,0.08),inset_0_1px_0_rgba(255,255,255,0.75)]">
+          <div class="font-extrabold tracking-tight text-graphite-900">Какие идеи стоят за формой</div>
+          <div class="mt-2 text-graphite-700 font-[500] text-sm leading-relaxed">
+            Узлы — автономные системы, связи — маршруты, «сфера» — глобальность без единого центра.
+            Даже при локальных сбоях сеть продолжает работать, находя обходные пути.
+          </div>
+        </div>
+        <div class="rounded-2xl border border-[rgba(23,27,33,0.10)] bg-white/70 p-5 shadow-[0_12px_35px_rgba(15,35,68,0.08),inset_0_1px_0_rgba(255,255,255,0.75)]">
+          <div class="font-extrabold tracking-tight text-graphite-900">Интернет ≠ Web</div>
+          <div class="mt-2 text-graphite-700 font-[500] text-sm leading-relaxed">
+            Интернет — транспорт и протоколы. Web — документы, URL, HTML, HTTP и браузеры.
+            Понимание различия делает историю точнее и объясняет вклад разных героев.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Команда -->
+    <section id="команда" class="pt-12 sm:pt-14">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <div class="text-ink-800 font-extrabold tracking-tight text-sm uppercase">Лица и роли</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-black tracking-tight text-graphite-900">Команда</h2>
+        </div>
+        <div class="hidden md:flex items-center gap-2 text-sm text-graphite-600">
+          <span class="inline-block w-2 h-2 rounded-full bg-ink-700/70" aria-hidden="true"></span>
+          <span>4 карточки · адаптивная сетка</span>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a class="card" href="#форстер" aria-label="Перейти к биографии Эдварда Моргана Форстера">
+          <div class="top">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/1/16/Edward_Morgan_Forster_2.jpg"
+              alt="Портрет Эдварда Моргана Форстера"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="body">
+            <div class="name">Эдвард Морган Форстер</div>
+            <div class="desc">
+              Писатель, который задолго до цифровой эпохи описал «машину», связывающую людей через сеть услуг и сообщений.
+            </div>
+            <div class="pill"><b>Роль:</b> культурное предвосхищение</div>
+          </div>
+        </a>
+
+        <a class="card" href="#ликлайдер" aria-label="Перейти к биографии Джозефа Ликлайдера">
+          <div class="top">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/7/7f/J._C._R._Licklider.jpg"
+              alt="Портрет Джозефа Карла Робнетта Ликлайдера"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="body">
+            <div class="name">Джозеф Ликлайдер</div>
+            <div class="desc">
+              Визионер интерактивных вычислений и «межгалактической сети»; создал интеллектуальную среду для ARPA.
+            </div>
+            <div class="pill"><b>Роль:</b> концепция сети</div>
+          </div>
+        </a>
+
+        <a class="card" href="#серф" aria-label="Перейти к биографии Винтона Серфа">
+          <div class="top">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/6/60/Vint_Cerf_-_2010.jpg"
+              alt="Портрет Винтона Серфа"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="body">
+            <div class="name">Винтон Серф</div>
+            <div class="desc">
+              Соавтор TCP/IP: протокольной основы, сделавшей возможным объединение разных сетей в одну.
+            </div>
+            <div class="pill"><b>Роль:</b> протоколы TCP/IP</div>
+          </div>
+        </a>
+
+        <a class="card" href="#бернерс" aria-label="Перейти к биографии Тима Бернерса-Ли">
+          <div class="top">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Tim_Berners-Lee_CP_2.jpg"
+              alt="Портрет Тима Бернерса-Ли"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="body">
+            <div class="name">Тим Бернерс‑Ли</div>
+            <div class="desc">
+              Автор Web: URL, HTTP и HTML как минимальный набор для публикации и взаимного связывания документов.
+            </div>
+            <div class="pill"><b>Роль:</b> Всемирная паутина</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Биографии -->
+    <section id="биографии" class="pt-12 sm:pt-14">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <div class="text-ink-800 font-extrabold tracking-tight text-sm uppercase">Досье</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-black tracking-tight text-graphite-900">Четыре биографии: идеи, решения, последствия</h2>
+        </div>
+        <div class="hidden lg:block text-sm text-graphite-600">
+          Академичная подача · длинные тексты · портреты
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-6">
+        <!-- Forster -->
+        <article id="форстер" class="bio">
+          <div class="bio-grid">
+            <div class="bio-media">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/1/16/Edward_Morgan_Forster_2.jpg"
+                alt="Эдвард Морган Форстер — тематический портрет"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="bio-body">
+              <div class="bio-kicker">
+                <span class="badge"><span class="badge-dot" aria-hidden="true"></span> 01 · культурный пролог</span>
+                <span class="badge" style="color:rgba(23,27,33,0.78); border-color: rgba(23,27,33,0.12); background: rgba(255,255,255,0.55);">литература → технология</span>
+              </div>
+              <h3 class="bio-title">Эдвард Морган Форстер</h3>
+              <p class="bio-sub">
+                Форстер (1879–1970) не строил сетей и не писал протоколов, но предложил образ, который сегодня читается как
+                ранняя интеллектуальная модель сетевого общества: в рассказе <i>«Машина останавливается»</i> (1909)
+                он описал цивилизацию, живущую в изоляции и общающуюся через техническую систему, снабжающую людей услугами,
+                информацией и «лекциями на расстоянии».
+              </p>
+
+              <div class="prose-like mt-4">
+                <p>
+                  Важно не то, что художественная фантазия совпадает с деталями реальных технологий, а то, что она
+                  фиксирует напряжение между <b>связностью</b> и <b>зависимостью</b>. У Форстера коммуникация становится
+                  повседневной, «прозрачной», почти невидимой — и именно этим напоминает сетевой сервис: он работает,
+                  пока его не замечают. При этом культурная цена так же очевидна: человеческий опыт сокращается до
+                  медиированных сигналов, а физическая встреча воспринимается как риск.
+                </p>
+                <p>
+                  В историко-технологической перспективе Форстер полезен как оптика: он помогает помнить, что Интернет —
+                  это не только инженерия, но и социальная среда, где архитектура каналов влияет на архитектуру внимания,
+                  доверия и публичности. Такие тексты не «изобретают» технологию, но формируют язык, которым общество
+                  позже объясняет себе происходящее: что означает «быть связанным», где проходит граница между удобством
+                  и автономией, почему инфраструктура неизбежно становится политикой.
+                </p>
+                <p>
+                  Для академичной истории Интернета это — дисциплинирующее напоминание: мы изучаем не миф о внезапном
+                  изобретении, а длинную цепочку решений, которые в итоге изменили привычки чтения, письма, обучения,
+                  работы и даже представления о приватности.
+                </p>
+              </div>
+
+              <div class="quote">
+                <p>
+                  «Система» сильнее человека именно тогда, когда кажется естественной: она превращается в воздух —
+                  и только сбой возвращает её в поле зрения.
+                </p>
+                <div class="sig">Интерпретация мотивов Форстера в контексте сетевой культуры</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Licklider -->
+        <article id="ликлайдер" class="bio">
+          <div class="bio-grid">
+            <div class="bio-media">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/7/7f/J._C._R._Licklider.jpg"
+                alt="Джозеф Ликлайдер — тематический портрет"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="bio-body">
+              <div class="bio-kicker">
+                <span class="badge"><span class="badge-dot" aria-hidden="true"></span> 02 · концептуальная рамка</span>
+                <span class="badge" style="color:rgba(23,27,33,0.78); border-color: rgba(23,27,33,0.12); background: rgba(255,255,255,0.55);">интерактивность · сообщество</span>
+              </div>
+              <h3 class="bio-title">Джозеф Карл Робнетт Ликлайдер</h3>
+              <p class="bio-sub">
+                Ликлайдер (1915–1990) — один из тех, кто перевёл вычисления из режима «пакетных задач» в режим диалога:
+                человека и машины. Он мыслил сеть не как линию передачи, а как <b>среду совместной работы</b>,
+                где знания и программы доступны по запросу и распределены между центрами.
+              </p>
+
+              <div class="prose-like mt-4">
+                <p>
+                  Его знаменитая формулировка про <i>«межгалактическую компьютерную сеть»</i> часто цитируется как
+                  шутливая метафора, но по сути это ясное требование: объединить вычислительные ресурсы и людей
+                  в единую коммуникационную ткань. Важнейший вклад Ликлайдера — организационный и интеллектуальный:
+                  в рамках ARPA он поддерживал исследователей, для которых сеть была не побочным эффектом, а целью.
+                  Так возникают условия для ARPANET: экспериментальной сети, где проверяются идеи соединения узлов,
+                  удалённого доступа и совместного использования ресурсов.
+                </p>
+                <p>
+                  Ликлайдер последовательно настаивал на принципах, которые сегодня выглядят «само собой разумеющимися»:
+                  интерактивность, быстрый отклик, доступность информации, инструментальность интерфейса. Эти принципы
+                  важны, потому что они связывают инженерные параметры (задержки, протоколы, топологию) с человеческой
+                  практикой (обучение, обсуждение, совместное письмо, поиск). Интернет оказался успешен не только из-за
+                  надёжности, но и из-за того, что он оказался удобен для коллективного мышления.
+                </p>
+                <p>
+                  В академичном пересказе истории Интернета Ликлайдер — фигура, которая удерживает в равновесии
+                  технику и смысл. Его наследие — это идея вычислений как коммуникации: когда «компьютерная сеть»
+                  становится продолжением научного разговора, а не просто способом передать файл.
+                </p>
+              </div>
+
+              <div class="quote">
+                <p>
+                  Если протоколы — грамматика, то Ликлайдер помог сформулировать «жанр»: сеть как среда совместного мышления.
+                </p>
+                <div class="sig">Короткая редакционная формула вклада</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cerf -->
+        <article id="серф" class="bio">
+          <div class="bio-grid">
+            <div class="bio-media">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/6/60/Vint_Cerf_-_2010.jpg"
+                alt="Винтон Серф — тематический портрет"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="bio-body">
+              <div class="bio-kicker">
+                <span class="badge"><span class="badge-dot" aria-hidden="true"></span> 03 · инженерная основа</span>
+                <span class="badge" style="color:rgba(23,27,33,0.78); border-color: rgba(23,27,33,0.12); background: rgba(255,255,255,0.55);">стандарты · совместимость</span>
+              </div>
+              <h3 class="bio-title">Винтон Серф</h3>
+              <p class="bio-sub">
+                Серф (р. 1943) — один из ключевых авторов TCP/IP, набора протоколов, который сделал возможным
+                объединение разнородных сетей в единую систему. Его вклад — пример того, как «невидимая» инженерия
+                формирует весь пользовательский опыт: от почты до стриминга.
+              </p>
+
+              <div class="prose-like mt-4">
+                <p>
+                  Исторически важная задача 1970-х — связать сети с разными технологиями передачи и управления так,
+                  чтобы они могли обмениваться данными без необходимости переделывать внутреннюю архитектуру каждой.
+                  Решение — в уровне абстракции: протоколы должны описывать <b>общие правила доставки</b>,
+                  а не навязывать конкретный физический способ связи. TCP отвечает за надёжную доставку и контроль,
+                  IP — за адресацию и маршрутизацию. В сумме это даёт практическое чудо: сеть растёт, не теряя
+                  совместимости, потому что новые участники соблюдают правила обмена.
+                </p>
+                <p>
+                  При этом инженерная строгость TCP/IP не сводится к «одному умному документу». Это результат
+                  культуры стандартизации, обсуждений и итераций: протоколы развиваются, уточняются и проверяются
+                  в реальной эксплуатации. Серф здесь важен как представитель школы, где ценятся простые интерфейсы,
+                  чёткие слои, открытые спецификации и возможность расширения без разрушения базовой совместимости.
+                </p>
+                <p>
+                  Для понимания Интернета полезна одна мысль: TCP/IP — это не «технология связи» в бытовом смысле,
+                  а <b>политика совместимости</b>, воплощённая в коде и стандартах. Она разрешает сети быть разными,
+                  но заставляет их говорить на общем языке. Именно поэтому Интернет масштабировался глобально, а не
+                  остался локальной исследовательской сетью.
+                </p>
+              </div>
+
+              <div class="quote">
+                <p>
+                  Самое важное в TCP/IP — не эффект «быстро и далеко», а эффект «везде и вместе»: разные сети начинают
+                  работать как единая среда.
+                </p>
+                <div class="sig">Редакционная ремарка о значении протоколов</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Berners-Lee -->
+        <article id="бернерс" class="bio">
+          <div class="bio-grid">
+            <div class="bio-media">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Tim_Berners-Lee_CP_2.jpg"
+                alt="Тим Бернерс-Ли — тематический портрет"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="bio-body">
+              <div class="bio-kicker">
+                <span class="badge"><span class="badge-dot" aria-hidden="true"></span> 04 · слой документов</span>
+                <span class="badge" style="color:rgba(23,27,33,0.78); border-color: rgba(23,27,33,0.12); background: rgba(255,255,255,0.55);">URL · HTTP · HTML</span>
+              </div>
+              <h3 class="bio-title">Тим Бернерс‑Ли</h3>
+              <p class="bio-sub">
+                Бернерс‑Ли (р. 1955) создал Всемирную паутину как минимальный и практичный механизм публикации:
+                единый адрес (URL), протокол передачи (HTTP) и разметка документов (HTML). Его подход — инженерный,
+                но с гуманитарной интуицией: знания должны связываться ссылками так же естественно, как в научных работах.
+              </p>
+
+              <div class="prose-like mt-4">
+                <p>
+                  Важная академическая деталь: Web не заменил Интернет, а использовал его как транспорт. Это позволило
+                  сделать решение лёгким в распространении: не нужно строить новую сеть, достаточно договориться о
+                  правилах публикации и чтения документов. На практике это означало: любой сервер может отдавать страницу,
+                  любой клиент (браузер) может её запросить, а ссылка — связывает документы через границы организаций
+                  и стран. Сеть стала не просто каналом, а библиотекой с мгновенными переходами.
+                </p>
+                <p>
+                  Техническая сила решения в его простоте. URL задаёт универсальную адресацию ресурсов; HTTP — ясный
+                  запрос/ответ; HTML — достаточно выразителен, чтобы структурировать текст и ссылки.
+                  В совокупности это создаёт «редакционный» эффект: публикация становится доступной не только инженерам,
+                  а гипертекст становится массовой грамотностью. Там, где раньше обмен знаниями требовал доступа к
+                  специализированным системам, появляется общая поверхность чтения и письма.
+                </p>
+                <p>
+                  Бернерс‑Ли также последовательно отстаивал открытость стандартов Web: именно это сделало возможным
+                  экосистему независимых браузеров, серверов, языков и позже — приложений. В историко-технологическом
+                  смысле он важен не как «единственный изобретатель Интернета», а как автор слоя, который превратил
+                  инфраструктуру в культурную практику: читать, ссылаться, публиковать, искать, обсуждать.
+                </p>
+              </div>
+
+              <div class="quote">
+                <p>
+                  Web — это не «сайт», а принцип: документ живёт в сети, потому что на него можно сослаться и его можно прочитать.
+                </p>
+                <div class="sig">Сжатая формула архитектуры Web</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-12 sm:pt-14">
+      <div class="paper rounded-[22px] p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div>
+            <div class="font-extrabold tracking-tight text-graphite-900 text-lg">Они придумали Интернет</div>
+            <div class="mt-2 text-graphite-700 font-[500] leading-relaxed">
+              Одностраничный информационный материал в editorial-стиле: светлый фон, глубокие синие и графитовые акценты,
+              аккуратные карточки и биографические досье.
+            </div>
+            <div class="mt-3 text-sm text-graphite-600">
+              Изображения: открытые источники (Wikimedia) и иллюстративная метафора сети (Unsplash).
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
+            <button id="toTop" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[rgba(23,27,33,0.12)] bg-white/70 text-graphite-800 font-semibold hover:bg-white/85 transition">
+              Наверх
+              <span aria-hidden="true">↑</span>
+            </button>
+            <a href="#команда" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ink-800 text-white font-semibold shadow-soft hover:bg-ink-900 transition">
+              К карточкам
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <div class="mt-6 hairline"></div>
+        <div class="mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-graphite-600">
+          <div>© <span id="year"></span> · Учебно-информационная публикация</div>
+          <div>
+            Навигация: <a class="subtle-link" href="#история">История</a> · <a class="subtle-link" href="#памятник">Памятник</a> · <a class="subtle-link" href="#биографии">Биографии</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    const progressBar = document.getElementById('progressBar');
+    const toTop = document.getElementById('toTop');
+
+    function updateProgress() {
+      const doc = document.documentElement;
+      const scrollTop = doc.scrollTop || document.body.scrollTop;
+      const scrollHeight = (doc.scrollHeight || document.body.scrollHeight) - doc.clientHeight;
+      const p = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      progressBar.style.width = p.toFixed(2) + '%';
+    }
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function closeMobileMenu(){
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+    function toggleMobileMenu(){
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeMobileMenu();
+      }
+    }
+    menuBtn.addEventListener('click', toggleMobileMenu);
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
+
+    // Highlight nav based on section in view (desktop)
+    const navLinks = Array.from(document.querySelectorAll('.nav a'));
+    const sections = ['история','памятник','команда','биографии'].map(id => document.getElementById(id)).filter(Boolean);
+
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter(e => e.isIntersecting)
+        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      const id = visible.target.id;
+      navLinks.forEach(a => {
+        const active = a.getAttribute('href') === '#' + id;
+        a.style.background = active ? 'rgba(36,74,134,0.08)' : '';
+        a.style.color = active ? 'rgba(15,35,68,0.95)' : 'rgba(23,27,33,0.76)';
+      });
+    }, { rootMargin: '-25% 0px -65% 0px', threshold: [0.05, 0.12, 0.2] });
+
+    sections.forEach(s => io.observe(s));
+  </script>
+</body>
+</html>
